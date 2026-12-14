@@ -15,7 +15,7 @@
 | **Google ADK** · Model and workflow tooling | ADK JS refreshes model lookups after registry updates. ADK Go preserves array order inside workflow schema literals. [ADK JS #1402](https://github.com/google/adk-js/pull/1402) · [ADK Go #2465](https://github.com/google/adk-go/pull/2465) |
 | **Alibaba MNN** · Inference compatibility | The converter uses the ONNX default `epsilon` when normalization operators omit it, correcting results for low-variance inputs. [#5193](https://github.com/alibaba/MNN/pull/5193) |
 
-As of December 4, 2026, I’ve opened **152 public PRs across 41 upstream repositories**, and **11 have merged**. [Browse the contribution record](https://github.com/search?q=author%3AReason07+is%3Apr+is%3Apublic+-user%3AReason07&type=pullrequests).
+As of December 4, 2026, I’ve opened **152 public PRs across 41 upstream repositories**, and **12 have merged**. [Browse the contribution record](https://github.com/search?q=author%3AReason07+is%3Apr+is%3Apublic+-user%3AReason07&type=pullrequests).
 
 ## Personal projects
 
