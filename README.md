@@ -1,40 +1,39 @@
-<div align="center">
-  <h1>Hi, I’m Reason07 · 噜噜</h1>
-  <img src="assets/open-source-intro.gif" width="440" height="44" alt="Open-source AI contributor" />
-  <p>I build AI tools for research, presentations, and education.<br />
-  In open source, I work on what happens when an agent task is interrupted,<br />
-  a model registration changes, or an input hits an edge case.</p>
-  <p><a href="https://github.com/search?q=author%3AReason07+is%3Apr+is%3Amerged+is%3Apublic+-user%3AReason07&amp;type=pullrequests">Merged PRs</a> &nbsp;·&nbsp; <a href="https://github.com/search?q=author%3AReason07+is%3Apr+is%3Apublic+-user%3AReason07&amp;type=pullrequests">All contributions</a> &nbsp;·&nbsp; <a href="#personal-projects">Personal projects</a></p>
-</div>
+![Reason07 · 噜噜 — AI agents and model inference](assets/profile.svg)
 
-## Selected merged contributions
+I work on **agent runtimes and model inference**. I like bugs that hide in ordinary inputs, like two tool replies arriving back to back or an image with almost no contrast.
 
-| Project | What changed upstream |
-| --- | --- |
-| **Fast-Agent** · Agent runtime | Parallel execution now propagates a child’s cancellation without waiting for an earlier blocked task. Synchronous work also carries the caller’s context across worker threads. [#1105](https://github.com/evalstate/fast-agent/pull/1105) · [#1104](https://github.com/evalstate/fast-agent/pull/1104) |
-| **Google ADK** · Model and workflow tooling | ADK JS refreshes model lookups after registry updates. ADK Go preserves array order inside workflow schema literals. [ADK JS #1402](https://github.com/google/adk-js/pull/1402) · [ADK Go #2465](https://github.com/google/adk-go/pull/2465) |
-| **Alibaba MNN** · Inference compatibility | The converter uses the ONNX default `epsilon` when normalization operators omit it, correcting results for low-variance inputs. [#5193](https://github.com/alibaba/MNN/pull/5193) |
+I also build AI tools for research, presentations, and education.
 
-As of December 4, 2026, I’ve opened **152 public PRs across 41 upstream repositories**, and **12 have merged**. [Browse the contribution record](https://github.com/search?q=author%3AReason07+is%3Apr+is%3Apublic+-user%3AReason07&type=pullrequests).
+[**12 merged PRs**](https://github.com/search?q=author%3AReason07+is%3Apr+is%3Amerged+is%3Apublic+-user%3AReason07&type=pullrequests) &nbsp;·&nbsp; [**166 public PRs across 43 upstream repositories**](https://github.com/search?q=author%3AReason07+is%3Apr+is%3Apublic+-user%3AReason07&type=pullrequests) &nbsp;·&nbsp; <sub>14 Dec 2026</sub>
+
+## Selected merged fixes
+
+| Project | What I fixed |
+| :--- | :--- |
+| **AgentScope** | Kept consecutive GLM tool replies together when the first reply includes an image. [#4543](https://github.com/agentscope-ai/agentscope/pull/4543) |
+| **Fast-Agent** | Made cancellation reach the caller even when an earlier parallel task is blocked. [#1105](https://github.com/evalstate/fast-agent/pull/1105) |
+| **Google ADK** | Fixed stale model lookups after re-registration in [JavaScript #1402](https://github.com/google/adk-js/pull/1402) and preserved array order in workflow schema literals in [Go #2465](https://github.com/google/adk-go/pull/2465). |
+| **Alibaba MNN** | Restored the ONNX default for two normalization operators when the model omits `epsilon`. [#5193](https://github.com/alibaba/MNN/pull/5193) |
+
+<details>
+<summary><strong>Inside MNN #5193</strong> · How I tested a one-number fix</summary>
+
+The converter used `1e-10` where ONNX specifies `1e-5`. On nearly constant inputs, that difference can amplify tiny variations.
+
+I ran **six ONNX models** through both converter builds using the same CPU runtime and checked the outputs against NumPy. Both cases with an omitted `epsilon` went from failing to passing. All four cases with explicit values passed on both builds. [Test results](https://github.com/alibaba/MNN/pull/5193)
+
+</details>
+
+## Recent submissions
+
+- **Alibaba MNN** · Correct average pooling at padded edges on [CPU #5275](https://github.com/alibaba/MNN/pull/5275) and [OpenCL #5278](https://github.com/alibaba/MNN/pull/5278).
+- **LMDeploy** · Refresh CUDA graphs after model weights change via IPC. [#5255](https://github.com/InternLM/lmdeploy/pull/5255)
+- **Qwen-Agent** · Include the dependencies needed to read Excel files in the RAG pipeline. [#1126](https://github.com/QwenLM/Qwen-Agent/pull/1126)
 
 ## Personal projects
 
-- **SmartSlide** turns a topic or source document into an editable PowerPoint deck using multiple model providers. [Repository](https://github.com/Reason07/SmartSlide)
-- **Finance Academy Agent** brings literature search, empirical analysis, and quantitative research into an AI-assisted workspace. [Repository](https://github.com/Reason07/finance-academy-agent)
-- **Hengjian AI Exam · 衡鉴智考** connects question bank management, exam assembly, grading, and learning feedback. [Repository](https://github.com/Reason07/hengjian-ai-exam)
+**[SmartSlide](https://github.com/Reason07/SmartSlide)** · Turn a topic or document into an editable PowerPoint deck.
 
-<details>
-<summary><strong>More upstream work</strong></summary>
+**[Finance Academy Agent](https://github.com/Reason07/finance-academy-agent)** · Search literature, run empirical analyses, and explore quantitative finance in one workspace.
 
-**Other merged fixes**
-
-- **Fast-Agent** forwards MCP event-stream errors to the caller. [#1138](https://github.com/evalstate/fast-agent/pull/1138)
-- **AgentScope** handles malformed tool-call arguments in the formatter. [#4422](https://github.com/agentscope-ai/agentscope/pull/4422)
-
-**Recent submissions**
-
-- **Qwen-Agent** preserves video attachments when attaching files from dialogue history. [#1124](https://github.com/QwenLM/Qwen-Agent/pull/1124)
-- **GLM-OCR** preserves both dimensions of thin images while enforcing the resize budget. [#266](https://github.com/zai-org/GLM-OCR/pull/266)
-- **MiMo-Code** passes filenames containing `$` literally to external formatters. [#2897](https://github.com/XiaomiMiMo/MiMo-Code/pull/2897)
-
-</details>
+**[衡鉴智考 · Hengjian AI Exam](https://github.com/Reason07/hengjian-ai-exam)** · Manage question banks, assemble exams, grade answers, and give students feedback.
